@@ -1,0 +1,170 @@
+<div class="">
+  <div style="height:100vh;">
+    <div class="">
+      <div class="shadow w-25 p-4 position-absolute top-50 start-50 translate-middle">
+        <form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
+          <h4 class="display-6 text-center py-2">Admin Database</h4>
+
+          <!-- Department -->
+          <div>
+            <label for="department">Department</label>
+            <input id="department" required #department="ngModel" ngModel name="department" type="text"
+              class="form-control" placeholder="Enter department">
+            <div *ngIf="department.invalid && department.touched">
+              <small class="text-danger" *ngIf="department.errors?.['required']">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Teacher -->
+          <div>
+            <label for="teacher">Teacher</label>
+            <input id="teacher" required #teacher="ngModel" ngModel name="teacher" type="text"
+              class="form-control" placeholder="Enter teacher name">
+            <div *ngIf="teacher.invalid && teacher.touched">
+              <small class="text-danger" *ngIf="teacher.errors?.['required']">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Designation -->
+          <div>
+            <label for="designation">Designation</label>
+            <input id="designation" required #designation="ngModel" ngModel name="designation" type="text"
+              class="form-control" placeholder="Enter designation">
+            <div *ngIf="designation.invalid && designation.touched">
+              <small class="text-danger" *ngIf="designation.errors?.['required']">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Email -->
+          <div>
+            <label for="email">Email</label>
+            <input id="email" required email #email="ngModel" ngModel name="email" type="email"
+              class="form-control" placeholder="Enter email">
+            <div *ngIf="email.invalid && email.touched">
+              <small class="text-danger" *ngIf="email.errors?.['required']">Required</small>
+              <small class="text-danger" *ngIf="email.errors?.['email']">Invalid Email</small>
+            </div>
+          </div><br>
+
+          <!-- Contact Number -->
+          <div>
+            <label for="contact">Contact Number</label>
+            <input id="contact" required pattern="^[0-9]{10}$" #contact="ngModel" ngModel name="contact" type="text"
+              class="form-control" placeholder="Enter contact number">
+            <div *ngIf="contact.invalid && contact.touched">
+              <small class="text-danger" *ngIf="contact.errors?.['required']">Required</small>
+              <small class="text-danger" *ngIf="contact.errors?.['pattern']">Must be 10 digits</small>
+            </div>
+          </div><br>
+
+          <!-- Experience -->
+          <div>
+            <label for="experience">Experience (Years)</label>
+            <input id="experience" required min="0" #experience="ngModel" ngModel name="experience" type="number"
+              class="form-control" placeholder="Enter years of experience">
+            <div *ngIf="experience.invalid && experience.touched">
+              <small class="text-danger" *ngIf="experience.errors?.['required']">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Qualification -->
+          <div>
+            <label for="qualification">Qualification</label>
+            <input id="qualification" required #qualification="ngModel" ngModel name="qualification" type="text"
+              class="form-control" placeholder="Enter qualification">
+            <div *ngIf="qualification.invalid && qualification.touched">
+              <small class="text-danger" *ngIf="qualification.errors?.['required']">Required</small>
+            </div>
+          </div><br>
+
+          <div class="form-group text-center">
+            <input class="btn btn-primary" type="submit" value="Submit">
+          </div>
+        </form>
+      </div>
+    </div>
+  </div><br>
+
+  <!-- Display Table -->
+  <div class="mt-5">
+    <table class="table table-bordered text-center align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Department</th>
+          <th>Teacher</th>
+          <th>Designation</th>
+          <th>Email</th>
+          <th>Contact</th>
+          <th>Experience</th>
+          <th>Qualification</th>
+          <th>Edit</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let admin of adminDetails">
+          <td>{{admin.id}}</td>
+          <td>{{admin.department}}</td>
+          <td>{{admin.teacher}}</td>
+          <td>{{admin.designation}}</td>
+          <td>{{admin.email}}</td>
+          <td>{{admin.contact}}</td>
+          <td>{{admin.experience}}</td>
+          <td>{{admin.qualification}}</td>
+          <td><button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"
+              (click)="edit(admin)">Edit</button></td>
+          <td><button type="button" class="btn btn-danger" (click)="deleteAdmin(admin)">Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Update Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Update Admin</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form #updateForm="ngForm" (ngSubmit)="updateAdmin()">
+            <div class="mb-3">
+              <label>Department</label>
+              <input [(ngModel)]="adminToUpdate.department" name="department" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label>Teacher</label>
+              <input [(ngModel)]="adminToUpdate.teacher" name="teacher" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label>Designation</label>
+              <input [(ngModel)]="adminToUpdate.designation" name="designation" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label>Email</label>
+              <input [(ngModel)]="adminToUpdate.email" name="email" class="form-control" type="email" required />
+            </div>
+            <div class="mb-3">
+              <label>Contact</label>
+              <input [(ngModel)]="adminToUpdate.contact" name="contact" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label>Experience</label>
+              <input [(ngModel)]="adminToUpdate.experience" name="experience" class="form-control" type="number" required />
+            </div>
+            <div class="mb-3">
+              <label>Qualification</label>
+              <input [(ngModel)]="adminToUpdate.qualification" name="qualification" class="form-control" required />
+            </div>
+
+            <div class="text-center">
+              <input class="btn btn-primary" type="submit" value="Update">
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
